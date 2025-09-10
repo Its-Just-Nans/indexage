@@ -82,8 +82,11 @@ def create_html_index(path_to_folder, html_template, options):
             create_html_index(path_to_element, html_template, new_options)
     file_data = correct_html.replace("<placeholder></placeholder>", buffer_rows)
     output_index = join(options["output"], "index.html")
-    if not options["force"] and exists(output_index):
-        raise FileExistsError(f"File {output_index} already exists, aborting")
+    if exists(output_index):
+        if options["skip_exists"]:
+            return
+        if not options["force"]:
+            raise FileExistsError(f"File {output_index} already exists, aborting")
     with open(output_index, "w", encoding="utf-8") as file:
         file.write(file_data)
 
@@ -95,7 +98,13 @@ def main():
     )
     parser.add_argument("-o", "--output", type=str, help="Output folder", default=".")
     parser.add_argument(
-        "-force",
+        "--skip-exists",
+        action=argparse.BooleanOptionalAction,
+        type=bool,
+        help="Skip if exists",
+        default=False,
+    )
+    parser.add_argument(
         "--force",
         action=argparse.BooleanOptionalAction,
         type=bool,
@@ -136,6 +145,7 @@ def main():
         "preview": args.preview,
         "force": args.force,
         "output": args.output.strip() == "" and "." or args.output,
+        "skip_exists": args.skip_exists,
     }
     template = HTML_TEMPLATE
     if options["preview"]:

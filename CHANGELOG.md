@@ -14,6 +14,10 @@ python3 -m twine upload dist/* --verbose
 # enter token
 ```
 
+## 2025-09-10
+
+- Add `--skip-exists` flag
+
 ## 2024-10-29
 
 - Create package
