@@ -14,6 +14,10 @@ python3 -m twine upload dist/* --verbose
 # enter token
 ```
 
+## 2025-03-13
+
+- Add images extensions
+
 ## 2025-09-10
 
 - Add `--skip-exists` flag
