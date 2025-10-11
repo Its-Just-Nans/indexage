@@ -14,6 +14,10 @@ python3 -m twine upload dist/* --verbose
 # enter token
 ```
 
+## 20225-10-11
+
+- Change wording: "making" to "Indexing"
+
 ## 2025-03-13
 
 - Add images extensions

@@ -78,7 +78,7 @@ def create_html_index(path_to_folder, html_template, options):
             new_options = options.copy()
             new_options["output"] = new_output
             if options["verbose"]:
-                print(f"making {path_to_element}")
+                print(f"Indexing {path_to_element}")
             create_html_index(path_to_element, html_template, new_options)
     file_data = correct_html.replace("<placeholder></placeholder>", buffer_rows)
     output_index = join(options["output"], "index.html")
