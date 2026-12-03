@@ -14,7 +14,11 @@ python3 -m twine upload dist/* --verbose
 # enter token
 ```
 
-## 20225-10-11
+## 2026-12-03
+
+- Update from the breaking change of python3.14
+
+## 2025-10-11
 
 - Change wording: "making" to "Indexing"
 
