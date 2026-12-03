@@ -96,18 +96,16 @@ def main():
     parser = argparse.ArgumentParser(
         prog="indexage", description="Create apache2-like html index"
     )
-    parser.add_argument("-o", "--output", type=str, help="Output folder", default=".")
+    parser.add_argument("-o", "--output", help="Output folder", default=".")
     parser.add_argument(
         "--skip-exists",
         action=argparse.BooleanOptionalAction,
-        type=bool,
         help="Skip if exists",
         default=False,
     )
     parser.add_argument(
         "--force",
         action=argparse.BooleanOptionalAction,
-        type=bool,
         help="Force writing index.html",
         default=False,
     )
@@ -115,7 +113,6 @@ def main():
         "-v",
         "--verbose",
         action=argparse.BooleanOptionalAction,
-        type=bool,
         help="Add verbosity",
         default=False,
     )
@@ -123,18 +120,17 @@ def main():
         "-e", "--exclude", action="append", help="Exclude folder name", default=list()
     )
     parser.add_argument(
-        "-a", "--address", type=str, help="Bottom address", default=DEFAULT_ADDRESS
+        "-a", "--address", help="Bottom address", default=DEFAULT_ADDRESS
     )
-    parser.add_argument("-l", "--link", type=str, help="Add repo link", default="")
+    parser.add_argument("-l", "--link", help="Add repo link", default="")
     parser.add_argument(
         "-p",
         "--preview",
         action=argparse.BooleanOptionalAction,
-        type=bool,
         help="Add preview when hovering",
         default=False,
     )
-    parser.add_argument("path", type=str, help="Paths to index")
+    parser.add_argument("path", help="Paths to index")
     args = parser.parse_args()
     if args.verbose:
         print(args)
